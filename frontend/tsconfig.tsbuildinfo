@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/pdfExtractor.ts","./src/types.ts","./src/vite-env.d.ts","./src/components/ResultsDashboard.tsx","./src/components/TopicEditor.tsx"],"version":"5.6.3"}
