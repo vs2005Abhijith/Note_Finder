@@ -16,7 +16,7 @@ NoteFinder compares multiple study/lecture notes PDFs against a course syllabus,
 ## Deploy to Vercel
 
 1. Push this repository to GitHub (or deploy directly with `vercel`).
-2. Import the project in **Vercel** — `vercel.json` automatically builds `frontend/` and deploys `api/index.py`.
+2. Import the project in **Vercel** and leave **Root Directory** empty / `.` (the repository root — do **not** set it to `backend` or `frontend`). `vercel.json` automatically builds `frontend/` and deploys `api/index.py`.
 3. *(Optional, for AI-enhanced explanations)* Add **any one** free-tier environment variable in **Vercel Project Settings → Environment Variables** (see `.env.example`):
    - `GROQ_API_KEY` (e.g. `llama-3.3-70b-versatile`)
    - `OPENROUTER_API_KEY` (e.g. `meta-llama/llama-3.3-70b-instruct:free`)
