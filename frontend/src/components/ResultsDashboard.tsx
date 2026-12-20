@@ -4,7 +4,6 @@ import {
   BookOpen,
   CheckCircle2,
   Crown,
-  Download,
   FileText,
   Filter,
   Layers,
@@ -12,7 +11,6 @@ import {
   Search,
   AlertTriangle,
 } from "lucide-react";
-import { downloadMarkdownReport } from "../api";
 import type { AnalysisResponse, CoverageStatus, TopicComparison } from "../types";
 
 interface ResultsDashboardProps {
@@ -93,35 +91,10 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ analysis, on
       {/* Top Header Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-indigo-600 mb-1">
-            <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 border border-indigo-100">
-              {analysis.provider.toUpperCase()} · {analysis.llm_model}
-            </span>
-            <span className="text-slate-400">•</span>
-            <span className="text-slate-500">
-              {analysis.topics.length} Syllabus Topics · {analysis.notes.length} Notes Compared
-            </span>
-            {analysis.days_until_exam !== undefined && analysis.days_until_exam !== null && (
-              <>
-                <span className="text-slate-400">•</span>
-                <span className="rounded-full bg-amber-50 px-2.5 py-0.5 border border-amber-200 text-amber-800 capitalize">
-                  {analysis.days_until_exam} day{analysis.days_until_exam === 1 ? "" : "s"} left ·{" "}
-                  {analysis.exam_mode} mode
-                </span>
-              </>
-            )}
-          </div>
           <h2 className="text-2xl font-bold text-slate-900">{analysis.syllabus_title}</h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => downloadMarkdownReport(analysis)}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            <Download className="h-4 w-4" /> Export Markdown
-          </button>
           <button
             type="button"
             onClick={onReset}
