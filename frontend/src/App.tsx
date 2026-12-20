@@ -349,14 +349,12 @@ export default function App() {
         ) : (
           <div className="space-y-6">
             {/* Hero Intro */}
-            <div className="text-center max-w-2xl mx-auto space-y-2 pb-2">
-              <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-                Rank Your Study Notes Against Any Syllabus
+            <div className="text-center max-w-xl mx-auto space-y-1.5 pb-1">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+                Rank Your Notes by Syllabus
               </h1>
               <p className="text-sm text-slate-600">
-                Upload your course syllabus and notes PDFs—no API key required. Automatically reads
-                normal or scanned PDFs, ranks which note fits your exam timeline best, and shows{" "}
-                <strong className="text-slate-800">which note is better for each topic</strong>.
+                Upload your syllabus and notes PDFs to see which note is best overall and for each topic.
               </p>
             </div>
 
