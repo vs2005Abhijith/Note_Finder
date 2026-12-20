@@ -497,7 +497,7 @@ export default function App() {
                         </button>
                       </div>
                       <textarea
-                        rows={6}
+                        rows={5}
                         value={syllabusText}
                         onChange={(e) => {
                           setSyllabusText(e.target.value);
@@ -508,6 +508,66 @@ export default function App() {
                       />
                     </div>
                   )}
+
+                  {/* Days Left Until Exam */}
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                        <CalendarClock className="h-3.5 w-3.5 text-indigo-600" />
+                        Days left until exam
+                      </label>
+                      <span className="text-[11px] text-slate-500">
+                        {(() => {
+                          if (daysUntilExam.trim() === "") return "General alignment";
+                          const d = Number(daysUntilExam);
+                          if (Number.isNaN(d) || d < 0) return "Enter 0+ days";
+                          if (d <= 2) return "Crunch mode (concise & high-yield)";
+                          if (d <= 7) return "Focused prep";
+                          if (d <= 21) return "Standard prep";
+                          return "Deep mastery";
+                        })()}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {[
+                        { label: "1d", val: "1" },
+                        { label: "3d", val: "3" },
+                        { label: "7d", val: "7" },
+                        { label: "14d", val: "14" },
+                        { label: "30d", val: "30" },
+                        { label: "No deadline", val: "" },
+                      ].map((preset) => {
+                        const active = daysUntilExam === preset.val;
+                        return (
+                          <button
+                            key={preset.label}
+                            type="button"
+                            onClick={() => setDaysUntilExam(preset.val)}
+                            className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                              active
+                                ? "border-indigo-600 bg-indigo-50 text-indigo-700"
+                                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                            }`}
+                          >
+                            {preset.label}
+                          </button>
+                        );
+                      })}
+                      <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1">
+                        <input
+                          type="number"
+                          min={0}
+                          max={365}
+                          value={daysUntilExam}
+                          onChange={(e) => setDaysUntilExam(e.target.value)}
+                          placeholder="Custom"
+                          aria-label="Days left until exam"
+                          className="w-12 bg-transparent text-[11px] font-bold text-slate-900 focus:outline-none"
+                        />
+                        <span className="text-[11px] text-slate-500">days</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-1 flex items-center justify-between gap-2 border-t border-slate-100">
@@ -627,82 +687,6 @@ export default function App() {
                     )}
                     {isRunning ? "Analyzing..." : "Analyze & Rank Notes"}
                   </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Exam Timeline Card */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                    <CalendarClock className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h2 className="text-sm font-bold text-slate-900">
-                      3. How many days left until your exam?
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      {(() => {
-                        if (daysUntilExam.trim() === "") {
-                          return "General Mode: ranks notes purely by syllabus alignment & topic depth.";
-                        }
-                        const d = Number(daysUntilExam);
-                        if (Number.isNaN(d) || d < 0) return "Enter 0 or more days.";
-                        if (d <= 2) {
-                          return "Crunch Mode (0–2 days): prioritizes concise, high-yield notes you can finish in time.";
-                        }
-                        if (d <= 7) {
-                          return "Focused Prep (3–7 days): balances syllabus coverage with realistic study volume.";
-                        }
-                        if (d <= 21) {
-                          return "Standard Prep (8–21 days): favors thorough alignment with mild pace adjustment.";
-                        }
-                        return "Deep Mastery (22+ days): maximizes topic depth and comprehensive explanations.";
-                      })()}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {[
-                    { label: "1 day", val: "1" },
-                    { label: "3 days", val: "3" },
-                    { label: "7 days", val: "7" },
-                    { label: "14 days", val: "14" },
-                    { label: "30 days", val: "30" },
-                    { label: "No deadline", val: "" },
-                  ].map((preset) => {
-                    const active = daysUntilExam === preset.val;
-                    return (
-                      <button
-                        key={preset.label}
-                        type="button"
-                        onClick={() => setDaysUntilExam(preset.val)}
-                        className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                          active
-                            ? "border-indigo-600 bg-indigo-50 text-indigo-700"
-                            : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                        }`}
-                      >
-                        {preset.label}
-                      </button>
-                    );
-                  })}
-
-                  <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
-                    <input
-                      type="number"
-                      min={0}
-                      max={365}
-                      value={daysUntilExam}
-                      onChange={(e) => setDaysUntilExam(e.target.value)}
-                      placeholder="Custom"
-                      aria-label="Days left until exam"
-                      className="w-16 bg-transparent text-xs font-bold text-slate-900 focus:outline-none"
-                    />
-                    <span className="text-[11px] font-medium text-slate-500">days</span>
-                  </div>
                 </div>
               </div>
             </div>
