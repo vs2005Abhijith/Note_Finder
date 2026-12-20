@@ -670,10 +670,7 @@ export default function App() {
                   )}
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <div className="text-[11px] text-slate-500">
-                    No API key required · Processed fast
-                  </div>
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-3">
                   <button
                     type="button"
                     disabled={isRunning || !hasSyllabusInput || noteFiles.length === 0}
