@@ -353,7 +353,7 @@ export default function App() {
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
                 Rank Your Notes by Syllabus
               </h1>
-              <p className="text-sm text-slate-600">
+              <p className="font-subtitle text-base text-slate-600">
                 Upload your syllabus and notes PDFs to see which note is best overall and for each topic.
               </p>
             </div>
