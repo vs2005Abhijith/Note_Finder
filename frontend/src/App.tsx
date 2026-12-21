@@ -3,14 +3,11 @@ import {
   AlertCircle,
   BookMarked,
   CalendarClock,
-  Clock,
   FileText,
   FileUp,
-  History,
   Loader2,
   Play,
   Sparkles,
-  Trash2,
   UploadCloud,
   X,
 } from "lucide-react";
@@ -27,30 +24,10 @@ import type {
   SyllabusTopic,
 } from "./types";
 
-const HISTORY_STORAGE_KEY = "notefinder_history_v2";
-
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
-
-function loadLocalHistory(): AnalysisResponse[] {
-  try {
-    const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as AnalysisResponse[];
-  } catch {
-    // ignore storage errors
-  }
-  return [];
-}
-
-function saveLocalHistory(items: AnalysisResponse[]): void {
-  try {
-    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(items.slice(0, 12)));
-  } catch {
-    // ignore quota errors
-  }
 }
 
 export default function App() {
@@ -72,10 +49,6 @@ export default function App() {
   const [progressMsg, setProgressMsg] = useState("");
   const [analysisResult, setAnalysisResult] = useState<AnalysisResponse | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  // Client-side History
-  const [history, setHistory] = useState<AnalysisResponse[]>(() => loadLocalHistory());
-  const [showHistory, setShowHistory] = useState(false);
 
   const syllabusInputRef = useRef<HTMLInputElement | null>(null);
   const notesInputRef = useRef<HTMLInputElement | null>(null);
@@ -196,22 +169,11 @@ export default function App() {
       setProgressPct(100);
       setProgressMsg("Analysis complete!");
       setAnalysisResult(result);
-
-      const nextHistory = [result, ...history.filter((h) => h.analysis_id !== result.analysis_id)];
-      setHistory(nextHistory);
-      saveLocalHistory(nextHistory);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Could not complete analysis.");
     } finally {
       setIsRunning(false);
     }
-  };
-
-  const handleDeletePast = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    const next = history.filter((item) => item.analysis_id !== id);
-    setHistory(next);
-    saveLocalHistory(next);
   };
 
   return (
@@ -235,86 +197,11 @@ export default function App() {
               </span>
             </div>
           </div>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setShowHistory((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
-            >
-              <History className="h-4 w-4 text-slate-500" />
-              <span className="hidden sm:inline">History</span>
-              {history.length > 0 && (
-                <span className="rounded-full bg-slate-100 px-1.5 py-0.2 text-[10px] font-semibold text-slate-600">
-                  {history.length}
-                </span>
-              )}
-            </button>
-          </div>
         </div>
       </header>
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 py-8">
-        {/* Saved History Drawer */}
-        {showHistory && (
-          <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-slate-500" />
-                <h2 className="text-sm font-bold text-slate-900">Recent Analyses</h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowHistory(false)}
-                className="text-xs text-slate-500 hover:text-slate-700"
-              >
-                Close
-              </button>
-            </div>
-            {history.length === 0 ? (
-              <p className="text-xs text-slate-500 py-2">No saved analyses yet.</p>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {history.map((item) => {
-                  const top = item.rankings[0];
-                  return (
-                    <div
-                      key={item.analysis_id}
-                      onClick={() => {
-                        setAnalysisResult(item);
-                        setShowHistory(false);
-                      }}
-                      className="group flex items-start justify-between gap-2 rounded-xl border border-slate-200 p-3.5 cursor-pointer hover:border-indigo-300 hover:bg-indigo-50/30 transition"
-                    >
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-slate-900 truncate">
-                          {item.syllabus_title}
-                        </div>
-                        <div className="mt-1 text-[11px] text-slate-500">
-                          Top: <strong className="text-slate-700">{top?.filename ?? "N/A"}</strong> (
-                          {top ? top.overall_score.toFixed(0) : 0}/100)
-                        </div>
-                        <div className="mt-0.5 text-[10px] text-slate-400">
-                          {item.notes.length} notes · {item.topics.length} topics · {item.provider}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={(e) => handleDeletePast(item.analysis_id, e)}
-                        className="rounded-lg p-1 text-slate-300 opacity-0 group-hover:opacity-100 hover:bg-rose-50 hover:text-rose-600 transition"
-                        title="Delete saved analysis"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        )}
-
         {/* Error Alert */}
         {errorMsg && (
           <div className="mb-6 flex items-start justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-800">
