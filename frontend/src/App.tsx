@@ -55,7 +55,7 @@ function saveLocalHistory(items: AnalysisResponse[]): void {
 
 export default function App() {
   // Inputs
-  const [syllabusMode, setSyllabusMode] = useState<"both" | "pdf" | "text">("both");
+  const [syllabusMode, setSyllabusMode] = useState<"pdf" | "text">("pdf");
   const [syllabusPdf, setSyllabusPdf] = useState<File | null>(null);
   const [syllabusText, setSyllabusText] = useState("");
   const [noteFiles, setNoteFiles] = useState<File[]>([]);
@@ -104,25 +104,22 @@ export default function App() {
   };
 
   const hasSyllabusInput =
-    Boolean(syllabusPdf) || Boolean(syllabusText.trim()) || Boolean(extractedTopics?.length);
+    Boolean(extractedTopics?.length) ||
+    (syllabusMode === "pdf" ? Boolean(syllabusPdf) : Boolean(syllabusText.trim()));
 
   const buildCombinedSyllabusText = async (
     onProgress?: (msg: string) => void
   ): Promise<string> => {
-    const parts: string[] = [];
-    if (syllabusPdf) {
+    if (syllabusMode === "pdf") {
+      if (!syllabusPdf) return "";
       const extracted = await extractPdfInBrowser(syllabusPdf, onProgress);
-      parts.push(
-        extracted.pages
-          .filter((p) => p.text.trim())
-          .map((p) => `[Page ${p.page_number}]\n${p.text}`)
-          .join("\n\n")
-      );
+      return extracted.pages
+        .filter((p) => p.text.trim())
+        .map((p) => `[Page ${p.page_number}]\n${p.text}`)
+        .join("\n\n")
+        .trim();
     }
-    if (syllabusText.trim()) {
-      parts.push(syllabusText.trim());
-    }
-    return parts.join("\n\n").trim();
+    return syllabusText.trim();
   };
 
   const handlePreviewTopics = async () => {
@@ -387,27 +384,27 @@ export default function App() {
                   <div className="flex items-center justify-between">
                     <div>
                       <h2 className="text-base font-bold text-slate-900">1. Course Syllabus</h2>
-                      <p className="text-xs text-slate-500">Upload a syllabus PDF, paste text, or both</p>
+                      <p className="text-xs text-slate-500">Upload a syllabus PDF or paste text</p>
                     </div>
                     <div className="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-medium">
-                      {(["both", "pdf", "text"] as const).map((m) => (
+                      {(["pdf", "text"] as const).map((m) => (
                         <button
                           key={m}
                           type="button"
                           onClick={() => setSyllabusMode(m)}
-                          className={`rounded-lg px-2.5 py-1 capitalize transition ${
+                          className={`rounded-lg px-2.5 py-1 transition ${
                             syllabusMode === m
                               ? "bg-white text-slate-900 shadow-xs"
                               : "text-slate-500 hover:text-slate-700"
                           }`}
                         >
-                          {m}
+                          {m === "pdf" ? "PDF" : "Text"}
                         </button>
                       ))}
                     </div>
                   </div>
 
-                  {(syllabusMode === "both" || syllabusMode === "pdf") && (
+                  {syllabusMode === "pdf" && (
                     <div>
                       <input
                         ref={syllabusInputRef}
@@ -457,9 +454,9 @@ export default function App() {
                               setExtractedTopics(null);
                             }
                           }}
-                          className="w-full rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 px-4 py-5 text-center hover:border-indigo-400 hover:bg-indigo-50/30 transition"
+                          className="w-full rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 px-4 py-8 text-center hover:border-indigo-400 hover:bg-indigo-50/30 transition"
                         >
-                          <FileUp className="h-6 w-6 mx-auto text-slate-400 mb-1.5" />
+                          <FileUp className="h-7 w-7 mx-auto text-slate-400 mb-2" />
                           <div className="text-xs font-semibold text-slate-700">
                             Drop syllabus PDF here or click to browse
                           </div>
@@ -469,7 +466,7 @@ export default function App() {
                     </div>
                   )}
 
-                  {(syllabusMode === "both" || syllabusMode === "text") && (
+                  {syllabusMode === "text" && (
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
                         <label className="text-xs font-semibold text-slate-700">
