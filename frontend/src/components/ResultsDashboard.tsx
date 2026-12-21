@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Crown,
   FileText,
-  Filter,
   Layers,
   RotateCcw,
   Search,
@@ -50,23 +49,13 @@ function scoreCellClass(score: number): string {
 
 export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ analysis, onReset }) => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [unitFilter, setUnitFilter] = useState("ALL");
   const [onlyNonPrimaryWinners, setOnlyNonPrimaryWinners] = useState(false);
 
   const primaryNoteId = analysis.study_recommendation.primary_note_id;
 
-  const units = useMemo(() => {
-    const set = new Set<string>();
-    for (const tc of analysis.topic_comparisons) {
-      set.add(tc.unit);
-    }
-    return ["ALL", ...Array.from(set)];
-  }, [analysis.topic_comparisons]);
-
   const filteredTopics = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return analysis.topic_comparisons.filter((tc) => {
-      if (unitFilter !== "ALL" && tc.unit !== unitFilter) return false;
       if (onlyNonPrimaryWinners && (!tc.best_note_id || tc.best_note_id === primaryNoteId)) {
         return false;
       }
@@ -77,7 +66,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ analysis, on
         tc.subtopics.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [analysis.topic_comparisons, searchQuery, unitFilter, onlyNonPrimaryWinners, primaryNoteId]);
+  }, [analysis.topic_comparisons, searchQuery, onlyNonPrimaryWinners, primaryNoteId]);
 
   const scrollToTopic = (topicId: string) => {
     const el = document.getElementById(`topic-card-${topicId}`);
@@ -317,21 +306,6 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ analysis, on
                 placeholder="Search topic or subtopic..."
                 className="rounded-xl border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none"
               />
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
-              <Filter className="h-3.5 w-3.5 text-slate-400" />
-              <select
-                value={unitFilter}
-                onChange={(e) => setUnitFilter(e.target.value)}
-                className="bg-transparent text-xs font-medium text-slate-700 focus:outline-none"
-              >
-                {units.map((u) => (
-                  <option key={u} value={u}>
-                    {u === "ALL" ? "All Units" : u}
-                  </option>
-                ))}
-              </select>
             </div>
 
             {analysis.notes.length > 1 && (
