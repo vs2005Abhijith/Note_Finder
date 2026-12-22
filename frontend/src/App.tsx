@@ -8,8 +8,10 @@ import {
   Loader2,
   Play,
   Sparkles,
+  Sun,
   UploadCloud,
   X,
+  Moon,
 } from "lucide-react";
 import {
   parseSyllabusPreview,
@@ -31,6 +33,26 @@ function formatBytes(bytes: number): string {
 }
 
 export default function App() {
+  const [isDarkTheme, setIsDarkTheme] = useState(() => {
+    try {
+      return localStorage.getItem("notefinder-theme") !== "light";
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleTheme = () => {
+    setIsDarkTheme((current) => {
+      const next = !current;
+      try {
+        localStorage.setItem("notefinder-theme", next ? "dark" : "light");
+      } catch {
+        // The theme still changes for this session if storage is unavailable.
+      }
+      return next;
+    });
+  };
+
   // Inputs
   const [syllabusMode, setSyllabusMode] = useState<"pdf" | "text">("pdf");
   const [syllabusPdf, setSyllabusPdf] = useState<File | null>(null);
@@ -177,7 +199,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className={`${isDarkTheme ? "dark-theme" : ""} min-h-screen flex flex-col bg-slate-50 text-slate-900`}>
       {/* Top Navbar */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-3.5">
@@ -197,6 +219,16 @@ export default function App() {
               </span>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${isDarkTheme ? "light" : "dark"} theme`}
+            title={`Switch to ${isDarkTheme ? "light" : "dark"} theme`}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            {isDarkTheme ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            <span className="hidden sm:inline">{isDarkTheme ? "Light theme" : "Dark theme"}</span>
+          </button>
         </div>
       </header>
 
