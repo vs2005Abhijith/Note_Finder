@@ -19,6 +19,20 @@
   color: #fff;
 }
 
+.glass-panel {
+  background-color: rgb(255 255 255 / 58%);
+  border-color: rgb(255 255 255 / 55%);
+  box-shadow: 0 8px 32px rgb(15 23 42 / 8%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark-theme .glass-panel {
+  background-color: rgb(24 24 27 / 68%);
+  border-color: rgb(255 255 255 / 12%);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 28%);
+}
+
 .dark-theme .bg-slate-50, .dark-theme .bg-slate-50\/60, .dark-theme .bg-slate-50\/70 { background-color: #0b0b0b; }
 .dark-theme .bg-slate-100 { background-color: #1a1a1a; }
 .dark-theme .bg-white, .dark-theme .bg-white\/90 { background-color: #111; }

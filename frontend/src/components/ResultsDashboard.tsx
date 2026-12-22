@@ -25,7 +25,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ analysis, on
   return (
     <div className="space-y-8">
       {/* Top Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div className="glass-panel flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <div>
           <h2 className="text-2xl font-bold text-slate-900">{analysis.syllabus_title}</h2>
         </div>
@@ -54,7 +54,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ analysis, on
             return (
               <div
                 key={r.note_id}
-                className={`rounded-2xl border p-5 bg-white shadow-xs transition ${
+                className={`glass-panel rounded-2xl border p-5 bg-white shadow-xs transition ${
                   isFirst ? "border-amber-300 ring-1 ring-amber-200" : "border-slate-200"
                 }`}
               >
@@ -162,7 +162,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ analysis, on
       </section>
 
       {/* Topic × Note Alignment Matrix */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
+      <section className="glass-panel rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
         <div className="flex items-center gap-2">
           <Layers className="h-5 w-5 text-indigo-600" />
           <h3 className="text-base font-bold text-slate-900">Syllabus Coverage Matrix</h3>

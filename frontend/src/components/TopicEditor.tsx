@@ -51,7 +51,7 @@ export const TopicEditor: React.FC<TopicEditorProps> = ({
   };
 
   return (
-    <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 space-y-4">
+    <div className="glass-panel rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-indigo-600" />
